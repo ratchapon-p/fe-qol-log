@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+    color-scheme: light dark;
+    --page: #f5f5f4;
+    --surface: #ffffff;
+    --ink: #191919;
+    --muted: #666666;
+    --line: #e7e7e7;
+    --accent: #257de0;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page: #111111;
+        --surface: #191919;
+        --ink: #efefef;
+        --muted: #9c9c9c;
+        --line: #303030;
+        --accent: #338ced;
+    }
+}
+
+@theme inline {
+    --color-page: var(--page);
+    --color-surface: var(--surface);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-accent: var(--accent);
+}
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+.field {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--page);
+    color: var(--ink);
+    padding: 0.5rem 0.75rem;
+    /* 16px: iOS ไม่ซูมเข้าตอนแตะช่องกรอก */
+    font-size: 1rem;
+}
